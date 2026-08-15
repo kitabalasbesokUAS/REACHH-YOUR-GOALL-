@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reach Your Goal</title>
+    
+    <!-- CSS: UNTUK DESAIN TAMPILAN WEB -->
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #bed9f4;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: #fefdd0;
+            width: 100%;
+            max-width: 600px;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            color: #1e293b;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 6px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 14px;
+            font-size: 15px;
+            border: 2px solid #ede986;
+            border-radius: 8px;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+
+        .form-group input:focus {
+            border-color: #4b0404;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #ede986;
+            background-color: #4b0404;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            background-color: #4b0404;
+        }
+
+        /* Tampilan Riwayat / Daftar Barang */
+        .riwayat-section {
+            margin-top: 30px;
+            border-top: 2px dashed #e2e8f0;
+            padding-top: 20px;
+        }
+
+        .riwayat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .riwayat-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #1e293b;
+        }
+
+        .btn-clear-all {
+            background-color: #4b0404;
+            color: #ede986;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .item-card {
+            background-color: #fffabf;
+            border: 1px solid #4b0404;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .item-info h4 {
+            font-size: 15px;
+            color: #4b0404;
+        }
+
+        .item-info p {
+            font-size: 13px;
+            color: #4b0404;
+        }
+
+        .item-info .estimasi-tgl {
+            font-size: 12px;
+            color: #64748b;
+            margin-top: 4px;
+            font-weight: 600;
+        }
+
+        .item-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .item-badge {
+            background-color: #4b0404;
+            color: #fffabf;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .btn-hapus {
+            background-color: #4b0404;
+            color: #ede986;
+            border: none;
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .total-box {
+            background-color: #fffabf;
+            border: 1px solid #ede986;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            color: #4b0404;
+        }
+
+        .total-box h3 {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .error-msg {
+            color: #dc2626;
+            font-size: 14px;
+            margin-top: 10px;
+            display: none;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- HEADER WEB -->
+        <div class="header">
+            <h1>≽^• ˕ • ྀི≼ REACH YOUR GOAL ≽^• ˕ • ྀི≼</h1>
+            <p>Hitung estimasi waktu menabung untuk barang impian!</p>
+        </div>
+
+        <!-- FORM INPUT KEUANGAN & BARANG -->
+        <div class="form-group">
+            <label for="saku">Uang Saku Harian (Rp)</label>
+            <input type="number" id="saku" placeholder="Contoh: 20000" oninput="simpanUangKeStorage()">
+        </div>
+
+        <div class="form-group">
+            <label for="jajan">Jajan Harian (Rp)</label>
+            <input type="number" id="jajan" placeholder="Contoh: 15000" oninput="simpanUangKeStorage()">
+        </div>
+
+        <hr style="margin: 20px 0; border: none; border-top: 1px solid #e2e8f0;">
+
+        <div class="form-group">
+            <label for="nama">Nama Barang Impian</label>
+            <input type="text" id="nama" placeholder="Contoh: Sepatu Baru">
+        </div>
+
+        <div class="form-group">
+            <label for="harga">Harga Barang (Rp)</label>
+            <input type="number" id="harga" placeholder="Contoh: 500000">
+        </div>
+
+        <button class="btn-submit" onclick="tambahBarang()">+ Hitung & Tambah Barang</button>
+        <div id="errorMsg" class="error-msg"></div>
+
+        <!-- DAFTAR BARANG YANG SUDAH DIINPUT -->
+        <div class="riwayat-section" id="riwayatSection" style="display: none;">
+            <div class="riwayat-header">
+                <div class="riwayat-title">Daftar Barang Impianmu:</div>
+                <button class="btn-clear-all" onclick="hapusSemuaBarang()">Hapus Semua</button>
+            </div>
+            <div id="daftarBarang"></div>
+            
+            <div id="totalBox" class="total-box"></div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT: LOGIKA PERHITUNGAN & PENYIMPANAN -->
+    <script>
+        // Array untuk menyimpan riwayat barang
+        let dataBarang = [];
+
+        // Fungsi format tanggal Indonesia
+        function formatTanggal(tanggal) {
+            const bulanIndo = [
+                "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+                "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+            ];
+            let tgl = tanggal.getDate();
+            let bln = bulanIndo[tanggal.getMonth()];
+            let thn = tanggal.getFullYear();
+            return `${tgl} ${bln} ${thn}`;
+        }
+
+        // Fungsi saat halaman web pertama kali dibuka (Muat dari LocalStorage)
+        window.onload = function() {
+            let savedSaku = localStorage.getItem('saku');
+            let savedJajan = localStorage.getItem('jajan');
+            let savedBarang = localStorage.getItem('dataBarang');
+
+            if (savedSaku) document.getElementById('saku').value = savedSaku;
+            if (savedJajan) document.getElementById('jajan').value = savedJajan;
+            if (savedBarang) {
+                dataBarang = JSON.parse(savedBarang);
+                tampilkanDaftar();
+            }
+        };
+
+        // Simpan uang saku/jajan otomatis ke LocalStorage
+        function simpanUangKeStorage() {
+            let saku = document.getElementById('saku').value;
+            let jajan = document.getElementById('jajan').value;
+            localStorage.setItem('saku', saku);
+            localStorage.setItem('jajan', jajan);
+
+            // Update ulang estimasi tanggal jika uang saku/jajan diubah
+            if (dataBarang.length > 0) {
+                hitungUlangSemuaHari();
+            }
+        }
+
+        function hitungUlangSemuaHari() {
+            let saku = parseFloat(document.getElementById('saku').value);
+            let jajan = parseFloat(document.getElementById('jajan').value);
+            let tabunganHarian = saku - jajan;
+
+            if (!isNaN(tabunganHarian) && tabunganHarian > 0) {
+                dataBarang.forEach(item => {
+                    item.hari = Math.ceil(item.harga / tabunganHarian);
+                });
+                simpanDanTampilkan();
+            }
+        }
+
+        function tambahBarang() {
+            let saku = parseFloat(document.getElementById('saku').value);
+            let jajan = parseFloat(document.getElementById('jajan').value);
+            let nama = document.getElementById('nama').value.trim();
+            let harga = parseFloat(document.getElementById('harga').value);
+            let errorMsg = document.getElementById('errorMsg');
+
+            // Validasi Input
+            if (isNaN(saku) || isNaN(jajan) || !nama || isNaN(harga)) {
+                errorMsg.innerText = " Harap isi semua kolom data dengan benar!";
+                errorMsg.style.display = "block";
+                return;
+            }
+
+            let tabunganHarian = saku - jajan;
+
+            if (tabunganHarian <= 0) {
+                errorMsg.innerText = " (╥﹏╥) Uang saku habis/kurang buat jajan! Coba kurangi pengeluaran.";
+                errorMsg.style.display = "block";
+                return;
+            }
+
+            errorMsg.style.display = "none";
+
+            // Perhitungan Hari
+            let hari = Math.ceil(harga / tabunganHarian);
+
+            // Simpan Barang Baru ke Array
+            dataBarang.push({
+                nama: nama,
+                harga: harga,
+                hari: hari
+            });
+
+            // Bersihkan kolom input barang
+            document.getElementById('nama').value = "";
+            document.getElementById('harga').value = "";
+
+            simpanDanTampilkan();
+        }
+
+        function hapusBarang(index) {
+            dataBarang.splice(index, 1);
+            simpanDanTampilkan();
+        }
+
+        function hapusSemuaBarang() {
+            if (confirm("Apakah kamu yakin ingin menghapus semua barang?")) {
+                dataBarang = [];
+                simpanDanTampilkan();
+            }
+        }
+
+        function simpanDanTampilkan() {
+            // Simpan array barang ke LocalStorage
+            localStorage.setItem('dataBarang', JSON.stringify(dataBarang));
+            tampilkanDaftar();
+        }
+
+        function tampilkanDaftar() {
+            let riwayatSection = document.getElementById('riwayatSection');
+            let daftarBarangDiv = document.getElementById('daftarBarang');
+            let totalBoxDiv = document.getElementById('totalBox');
+
+            if (dataBarang.length === 0) {
+                riwayatSection.style.display = "none";
+                return;
+            }
+
+            riwayatSection.style.display = "block";
+            daftarBarangDiv.innerHTML = "";
+
+            let totalHari = 0;
+            let totalBiaya = 0;
+            let hariAkumulasi = 0;
+
+            // Render setiap barang ke tampilan HTML
+            dataBarang.forEach((item, index) => {
+                totalHari += item.hari;
+                totalBiaya += item.harga;
+                hariAkumulasi += item.hari;
+
+                // Hitung estimasi tanggal selesai untuk masing-masing barang
+                let targetTanggal = new Date();
+                targetTanggal.setDate(targetTanggal.getDate() + hariAkumulasi);
+                let stringTanggal = formatTanggal(targetTanggal);
+
+                daftarBarangDiv.innerHTML += `
+                    <div class="item-card">
+                        <div class="item-info">
+                            <h4>${index + 1}. ${item.nama}</h4>
+                            <p>Rp ${item.harga.toLocaleString('id-ID')}</p>
+                            <div class="estimasi-tgl"> Target: ${stringTanggal}</div>
+                        </div>
+                        <div class="item-actions">
+                            <div class="item-badge">${item.hari} Hari</div>
+                            <button class="btn-hapus" onclick="hapusBarang(${index})">Hapus</button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            // Hitung estimasi tanggal selesai keseluruhan
+            let targetTanggalTotal = new Date();
+            targetTanggalTotal.setDate(targetTanggalTotal.getDate() + totalHari);
+            let stringTanggalTotal = formatTanggal(targetTanggalTotal);
+
+            let estimasiBulan = (totalHari / 30).toFixed(1);
+            totalBoxDiv.innerHTML = `
+                <h3>Total Keseluruhan:</h3>
+                <p><b>Total Biaya:</b> Rp ${totalBiaya.toLocaleString('id-ID')}</p>
+                <p><b>Total Waktu:</b> ${totalHari} Hari (~${estimasiBulan} Bulan)</p>
+                <p style="margin-top: 5px; font-weight: bold;">Semua Barang Tercapai Pada: ${stringTanggalTotal}</p>
+            `;
+        }
+    </script>
+</body>
+</html>
